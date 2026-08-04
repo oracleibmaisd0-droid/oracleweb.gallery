@@ -284,6 +284,97 @@
       isolation: isolate;
       overflow: clip;
     }
+    
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -280px;      /* o left si sale por la izquierda */
+    width: 280px;
+    height: 100vh;
+    z-index: 8888;
+
+    background: color-mix(in oklab, rgba(var(--bg)/var(--glass-alpha)), transparent);
+    backdrop-filter: saturate(160%) blur(var(--blur));
+    -webkit-backdrop-filter: saturate(160%) blur(var(--blur));
+
+    border-left: 1px solid color-mix(in oklab, rgba(var(--ink)/.08), transparent);
+    box-shadow:
+        0 0 30px rgba(0,0,0,.25),
+        inset 1px 0 rgba(255,255,255,.06);
+
+    transition: right .3s ease;
+}
+
+main {
+    transition: transform .3s ease;
+}
+
+body.menu-open .sidebar {
+    right: 0;
+}
+
+
+
+.menu-button {
+    grid-column: 3;
+    justify-self: end;
+    align-self: center;
+    position: absolute;
+    top: 5%;
+    right: 20px;
+    transform: translateY(-50%);
+    z-index: 9999;
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+
+    box-shadow:
+        0 1px 0 rgba(255,255,255,.08) inset,
+        0 8px 20px rgba(0,0,0,.25);
+
+    transition: .2s ease;
+}
+
+.sidebar {
+    --mx: 50%;
+    --my: 50%;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.sidebar::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    pointer-events: none;
+    background: radial-gradient(
+        200px 200px at var(--mx) var(--my),
+        rgba(255,255,255,.55),
+        transparent 60%
+    );
+    filter: blur(18px) saturate(130%);
+    opacity: 0;
+    transition: opacity .25s ease;
+    mix-blend-mode: screen;
+}
+
+.sidebar.is-hot::before {
+    opacity: 1;
+}
   </style>
 </head>
 
@@ -301,18 +392,26 @@
     <div class="brand">Oracle System</div>
 
     <!-- BOTONES DE REDIRECCIÓN -->
-    
-    
-    <div class="header-buttons" style="overflow-x: flex; gap: 12px; grid-column: 3; justify-self: end;">
-      <button style="background-color:#0000007a; color:#f00;" onclick="window.location.href='https://oraclewebalbum.netlify.app'">Álbum de imágenes</button>
-      <button style="background-color:#0000007a; color:#fff;" onclick="window.location.href='https://oraclewebgallery-360.netlify.app'">Galería 360°</button>
-      <button style="background-color:#0000007a; color:#fff;" onclick="window.location.href='https://maps.apple.com/look-around?address=Carrer+de+Mallorca%2C+337%2C+08037+Barcelona%2C+Espa%C3%B1a&coordinate=41.399822%2C2.1702689&name=Carrer+de+Mallorca%2C+337&_mvs=CiQJY0FZxiizREAR8%2FfWlLVcAUAZAAD4EwOsVEAh6Pj8JsZOc0A%3D'">Look Around</button>
-    </div>
+
 
     <div class="spacer"></div>
     <nav class="nav"></nav>
     <div class="title">GALERÍA 3D</div>
   </header>
+
+    <button class="menu-button" onclick="toggleMenu()">☰</button>
+
+<nav id="sidebar" class="sidebar">
+    
+    
+    <div class="header-buttons" style="overflow-x: auto; gap: 12px; grid-column: 3; justify-self: end;">
+      <button style="background-color:#0000007a; color:#f00;" onclick="window.location.href='https://oraclewebalbum.netlify.app'"><img src="https://img.icons8.com/fluency/60/front-view.png"></button>
+      <button style="background-color:#0000007a; color:#fff;" onclick="window.location.href='https://oraclewebgallery-360.netlify.app'"><img src="https://img.icons8.com/fluency/60/360-view.png"></button>
+      <button style="background-color:#0000007a; color:#fff;" onclick="window.location.href='https://maps.apple.com/look-around?address=Carrer+de+Mallorca%2C+337%2C+08037+Barcelona%2C+Espa%C3%B1a&coordinate=41.399822%2C2.1702689&name=Carrer+de+Mallorca%2C+337&_mvs=CiQJY0FZxiizREAR8%2FfWlLVcAUAZAAD4EwOsVEAh6Pj8JsZOc0A%3D'"><img src="https://img.icons8.com/color/60/apple-map.png"></button>
+    </div>
+    
+    </nav>
+
 
   <!-- GALERÍA DE IFRAMES -->
   <script>
@@ -425,6 +524,14 @@
 
     bindReactiveLight(header);
     bindReactiveLight(footer);
+    
+    const sidebar = document.getElementById('sidebar');
+
+bindReactiveLight(sidebar);
+    
+    function toggleMenu() {
+    document.body.classList.toggle("menu-open");
+}
   </script>
 </body>
 </html>
