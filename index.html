@@ -375,7 +375,15 @@ body.menu-open .sidebar {
 .sidebar.is-hot::before {
     opacity: 1;
 }
+
+#menuIcon{
+    width:28px;
+    height:28px;
+    pointer-events:none;
+}
   </style>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
 </head>
 
 <body>
@@ -399,15 +407,15 @@ body.menu-open .sidebar {
     <div class="title">GALERÍA 3D</div>
   </header>
 
-    <button class="menu-button" onclick="toggleMenu()">☰</button>
+     <button class="menu-button" onclick="toggleMenu()"><div id="menuIcon"></div></button>
 
 <nav id="sidebar" class="sidebar">
     
     
     <div class="header-buttons" style="gap: 12px; grid-column: 3; justify-self: end;">
-      <button style="background-color:#0000007a; color:#f00;" onclick="window.location.href='https://oraclewebalbum.netlify.app'"><img src="https://img.icons8.com/fluency/60/front-view.png"></button>
-      <button style="background-color:#0000007a; color:#fff;" onclick="window.location.href='https://oraclewebgallery-360.netlify.app'"><img src="https://img.icons8.com/fluency/60/360-view.png"></button>
-      <button style="background-color:#0000007a; color:#fff;" onclick="window.location.href='https://maps.apple.com/look-around?address=Carrer+de+Mallorca%2C+337%2C+08037+Barcelona%2C+Espa%C3%B1a&coordinate=41.399822%2C2.1702689&name=Carrer+de+Mallorca%2C+337&_mvs=CiQJY0FZxiizREAR8%2FfWlLVcAUAZAAD4EwOsVEAh6Pj8JsZOc0A%3D'"><img src="https://img.icons8.com/color/60/apple-map.png"></button>
+      <button style="background-color:#0000007a; color:#f00;" onclick="window.location.href='https://oraclewebalbum.netlify.app'"><img src="https://img.icons8.com/fluency/60/front-view.png" alt="Álbum de imágenes"></button>
+      <button style="background-color:#0000007a; color:#fff;" onclick="window.location.href='https://oraclewebgallery-360.netlify.app'"><img src="https://img.icons8.com/fluency/60/360-view.png" alt="Galería 360°"></button>
+      <button style="background-color:#0000007a; color:#fff;" onclick="window.location.href='https://maps.apple.com/look-around?address=Carrer+de+Mallorca%2C+337%2C+08037+Barcelona%2C+Espa%C3%B1a&coordinate=41.399822%2C2.1702689&name=Carrer+de+Mallorca%2C+337&_mvs=CiQJY0FZxiizREAR8%2FfWlLVcAUAZAAD4EwOsVEAh6Pj8JsZOc0A%3D'"><img src="https://img.icons8.com/color/60/apple-map.png" alt="Look Around"></button>
     </div>
     
     </nav>
@@ -528,9 +536,36 @@ body.menu-open .sidebar {
     const sidebar = document.getElementById('sidebar');
 
 bindReactiveLight(sidebar);
-    
-    function toggleMenu() {
+
+    const menuAnim = lottie.loadAnimation({
+    container: document.getElementById("menuIcon"),
+    renderer: "svg",
+    loop: false,
+    autoplay: false,
+    path: "https://raw.githubusercontent.com/oracleibmaisd0-droid/JsonMenuLateral/main/icons8-men%C3%BA-blanco.json"
+});
+
+let mitad = 0;
+
+menuAnim.addEventListener("DOMLoaded", () => {
+    mitad = Math.floor(menuAnim.totalFrames / 2);
+    menuAnim.goToAndStop(0, true);
+});
+
+function toggleMenu() {
+
     document.body.classList.toggle("menu-open");
+
+    const abierto = document.body.classList.contains("menu-open");
+
+    if (abierto) {
+        menuAnim.goToAndStop(0, true);
+        menuAnim.playSegments([0, mitad], true);
+    } else {
+        menuAnim.goToAndStop(mitad, true);
+        menuAnim.playSegments([mitad, 0], true);
+    }
+
 }
   </script>
 </body>
