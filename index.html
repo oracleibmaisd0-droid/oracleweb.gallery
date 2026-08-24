@@ -241,7 +241,7 @@
       gap: 24px;
       width: 100%;
       max-width: 1200px;
-      margin: 0 auto;
+      margin: 10 auto;
     }
 
     @media (max-width: 768px) {
@@ -381,6 +381,105 @@ body.menu-open .sidebar {
     height:28px;
     pointer-events:none;
 }
+
+/* ==========================================
+   INDICADORES DE NOVEDAD
+   ========================================== */
+
+.palabra-marcada {
+    position: relative !important;
+    display: inline-block !important;
+}
+
+/* Punto universal */
+.punto-novedad {
+    position: absolute !important;
+
+    width: 8px !important;
+    height: 8px !important;
+
+    min-width: 8px !important;
+    min-height: 8px !important;
+    max-width: 8px !important;
+    max-height: 8px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: 0 !important;
+    border-radius: 50% !important;
+
+    box-sizing: border-box !important;
+
+    display: block !important;
+
+    line-height: 0 !important;
+
+    pointer-events: none !important;
+
+    z-index: 999999 !important;
+}
+
+
+/* ==========================================
+   PUNTO PARA IFRAMES
+   ========================================== */
+
+.iframe-novedad {
+    position: relative !important;
+}
+
+
+/* ==========================================
+   PUNTO PARA BOTÓN DEL MENÚ
+   ========================================== */
+
+.menu-button {
+    /* Conservamos todo lo que ya tiene */
+}
+
+.menu-button .punto-novedad {
+    top: -4px !important;
+    right: -4px !important;
+}
+
+
+/* ==========================================
+   PUNTOS PARA BOTONES DEL SIDEBAR
+   ========================================== */
+
+.sidebar .header-buttons button {
+    position: relative !important;
+}
+
+.sidebar .header-buttons button .punto-novedad {
+    top: -4px !important;
+    right: -4px !important;
+}
+
+.punto-novedad {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+
+  animation: puntoNovedad 1.5s ease-in-out infinite;
+
+  box-shadow:
+    0 0 6px rgba(255,255,255,.8),
+    0 0 12px currentColor;
+}
+
+@keyframes puntoNovedad {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.35);
+    opacity: .65;
+  }
+}
   </style>
   
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
@@ -412,7 +511,7 @@ body.menu-open .sidebar {
 <nav id="sidebar" class="sidebar">
     
     
-    <div class="header-buttons" style="gap: 12px; grid-column: 3; justify-self: end;">
+    <div class="header-buttons" style="gap: 12px; grid-column: 3; justify-self: end; padding-top: 25px;">
       <button style="background-color:#0000007a; color:#f00;" onclick="window.location.href='https://oraclewebalbum.netlify.app'"><img src="https://img.icons8.com/fluency/60/front-view.png" title="Álbum de imágenes"></button>
       <button style="background-color:#0000007a; color:#fff;" onclick="window.location.href='https://oraclewebgallery-360.netlify.app'"><img src="https://img.icons8.com/fluency/60/360-view.png" title="Galería 360°"></button>
       <button style="background-color:#0000007a; color:#fff;" onclick="window.location.href='https://maps.apple.com/look-around?address=Carrer+de+Mallorca%2C+337%2C+08037+Barcelona%2C+Espa%C3%B1a&coordinate=41.399822%2C2.1702689&name=Carrer+de+Mallorca%2C+337&_mvs=CiQJY0FZxiizREAR8%2FfWlLVcAUAZAAD4EwOsVEAh6Pj8JsZOc0A%3D'"><img src="https://img.icons8.com/color/60/apple-map.png" title="Look Around"></button>
@@ -428,11 +527,11 @@ body.menu-open .sidebar {
   
   <main>
     <div class="iframe-grid">
-<iframe loading="lazy" src="https://lumalabs.ai/embed/0047cf80-ee7a-4381-8069-eec58b5f70e1?mode=video&background=%23000000&color=%23FFFFFF&showTitle=false&loadBg=true&logoPosition=top-left&infoPosition=bottom-right&cinematicVideo=false&showMenu=true"></iframe>
-<iframe loading="video" src="https://lumalabs.ai/embed/cd3e4c14-903b-4f51-bf31-18cf02206e38?mode=video&background=%23000000&color=%23FFFFFF&showTitle=false&loadBg=true&logoPosition=top-left&infoPosition=bottom-right&cinematicVideo=false&showMenu=true"></iframe>
-<iframe loading="lazy" src="https://lumalabs.ai/embed/f42ccce1-5365-496e-8a87-cd0fbbc11b6e?mode=video&background=%23000000&color=%23FFFFFF&showTitle=false&loadBg=true&logoPosition=top-left&infoPosition=bottom-right&cinematicVideo=false&showMenu=true"></iframe>
-<iframe loading="lazy" src="https://lumalabs.ai/embed/40a4f56a-1a43-400d-868d-414244069154?mode=video&background=%23000000&color=%23FFFFFF&showTitle=false&loadBg=true&logoPosition=top-left&infoPosition=bottom-right&cinematicVideo=false&showMenu=true"></iframe>
-<iframe loading="lazy" src="https://lumalabs.ai/embed/c7316304-ae8d-45ee-884d-c943fb63b63d?mode=video&background=%23000000&color=%23FFFFFF&showTitle=false&loadBg=true&logoPosition=top-left&infoPosition=bottom-right&cinematicVideo=false&showMenu=true"></iframe>
+<iframe loading="lazy" src="https://lumalabs.ai/embed/0047cf80-ee7a-4381-8069-eec58b5f70e1?mode=video&background=%23000000&color=%23FFFFFF&showTitle=false&loadBg=true&logoPosition=top-left&infoPosition=bottom-right&cinematicVideo=false&showMenu=true">Hoguera LoveHover Alicante 26</iframe>
+<iframe loading="lazy" src="https://lumalabs.ai/embed/cd3e4c14-903b-4f51-bf31-18cf02206e38?mode=video&background=%23000000&color=%23FFFFFF&showTitle=false&loadBg=true&logoPosition=top-left&infoPosition=bottom-right&cinematicVideo=false&showMenu=true">Hoguera SexPol Alicante 26</iframe>
+<iframe loading="lazy" src="https://lumalabs.ai/embed/f42ccce1-5365-496e-8a87-cd0fbbc11b6e?mode=video&background=%23000000&color=%23FFFFFF&showTitle=false&loadBg=true&logoPosition=top-left&infoPosition=bottom-right&cinematicVideo=false&showMenu=true">Hoguera PhyLove Alicante 26</iframe>
+<iframe loading="lazy" src="https://lumalabs.ai/embed/40a4f56a-1a43-400d-868d-414244069154?mode=video&background=%23000000&color=%23FFFFFF&showTitle=false&loadBg=true&logoPosition=top-left&infoPosition=bottom-right&cinematicVideo=false&showMenu=true">Hoguera LoveCut Alicante 26</iframe>
+<iframe loading="lazy" src="https://lumalabs.ai/embed/c7316304-ae8d-45ee-884d-c943fb63b63d?mode=video&background=%23000000&color=%23FFFFFF&showTitle=false&loadBg=true&logoPosition=top-left&infoPosition=bottom-right&cinematicVideo=false&showMenu=true">Hoguera Alicante 26 LoveDigital</iframe>
 <iframe loading="lazy" src="https://lumalabs.ai/embed/9f6e1131-627b-414d-98c3-18e803482283?mode=video&background=%23000000&color=%23FFFFFF&showTitle=false&loadBg=true&logoPosition=top-left&infoPosition=bottom-right&cinematicVideo=false&showMenu=true"></iframe>
 <iframe loading="lazy" src="https://lumalabs.ai/embed/23aeeecd-90c7-446b-8e9b-717ac2af80ed?mode=video&background=%23000000&color=%23FFFFFF&showTitle=false&loadBg=true&logoPosition=top-left&infoPosition=bottom-right&cinematicVideo=false&showMenu=true"></iframe>
 <iframe loading="lazy" src="https://lumalabs.ai/embed/48345a3e-97d0-40da-aaaf-a506a03667a2?mode=video&background=%23000000&color=%23FFFFFF&showTitle=false&loadBg=true&logoPosition=top-left&infoPosition=bottom-right&cinematicVideo=false&showMenu=true"></iframe>
@@ -569,4 +668,355 @@ function toggleMenu() {
 }
   </script>
 </body>
+
+  <script>
+
+/*
+==================================================
+    🔴🟢🔵 INDICADORES NOVEDADES
+==================================================
+*/
+
+marcar("Hoguera LoveHover Alicante 26", "#ff0000", "10/09/2026");
+marcar("Hoguera SexPol Alicante 26", "#ff0000", "10/09/2026");
+marcar("Hoguera PhyLove Alicante 26", "#ff0000", "10/09/2026");
+marcar("Hoguera LoveCut Alicante 26", "#ff0000", "10/09/2026");
+marcar("Hoguera Alicante 26 LoveDigital", "#ff0000", "10/09/2026");
+
+/* MENU */
+
+marcar("Menú lateral", "#ff0000", "10/09/2026");
+
+marcar("Álbum de imágenes", "#ff0000", "10/09/2026");
+marcar("Galería 360°", "#ff0000", "01/01/2026");
+
+/*
+==================================================
+    FUNCIÓN marcar()
+==================================================
+*/
+
+function marcar(palabra, color, fechaCaducidad) {
+
+    /*
+    ==============================================
+    VENCIMIENTO
+    ==============================================
+    */
+
+    if (fechaCaducidad) {
+
+        const partes = fechaCaducidad.split("/");
+
+        const dia = parseInt(partes[0], 10);
+        const mes = parseInt(partes[1], 10) - 1;
+        const año = parseInt(partes[2], 10);
+
+        const caducidad = new Date(
+            año,
+            mes,
+            dia + 1,
+            0,
+            0,
+            0
+        );
+
+        const ahora = new Date();
+
+        if (ahora >= caducidad) {
+            return;
+        }
+    }
+
+
+    /*
+    ==============================================
+    1. BUSCAR EN TEXTOS NORMALES
+    ==============================================
+    */
+
+    const walker = document.createTreeWalker(
+        document.body,
+        NodeFilter.SHOW_TEXT
+    );
+
+    const nodos = [];
+
+    let nodo;
+
+    while (nodo = walker.nextNode()) {
+        nodos.push(nodo);
+    }
+
+
+    nodos.forEach(textNode => {
+
+        /*
+        Evitar modificar texto que esté
+        dentro de un iframe.
+        */
+
+        if (textNode.parentElement?.closest("iframe")) {
+            return;
+        }
+
+        /*
+        Evitar modificar un punto que
+        ya hayamos creado.
+        */
+
+        if (
+            textNode.parentElement?.classList.contains(
+                "punto-novedad"
+            )
+        ) {
+            return;
+        }
+
+        const texto = textNode.nodeValue;
+
+        if (
+            !texto ||
+            !texto.toLowerCase().includes(
+                palabra.toLowerCase()
+            )
+        ) {
+            return;
+        }
+
+
+        const fragmento =
+            document.createDocumentFragment();
+
+
+        const partes = texto.split(
+            new RegExp(`(${palabra})`, "gi")
+        );
+
+
+        partes.forEach(parte => {
+
+            if (
+                parte.toLowerCase() ===
+                palabra.toLowerCase()
+            ) {
+
+                const marcado =
+                    document.createElement("span");
+
+                marcado.className =
+                    "palabra-marcada";
+
+                marcado.textContent =
+                    parte;
+
+
+                const punto =
+                    document.createElement("span");
+
+                punto.className =
+                    "punto-novedad";
+
+                punto.style.backgroundColor =
+                    color;
+
+                punto.style.top = "-6px";
+                punto.style.right = "-9px";
+
+                marcado.appendChild(punto);
+
+                fragmento.appendChild(marcado);
+
+            } else {
+
+                fragmento.appendChild(
+                    document.createTextNode(parte)
+                );
+
+            }
+
+        });
+
+
+        textNode.parentNode.replaceChild(
+            fragmento,
+            textNode
+        );
+
+    });
+
+
+    /*
+    ==============================================
+    2. BUSCAR IFRAMES POR SU TEXTO INTERNO
+    ==============================================
+    */
+    
+document.querySelectorAll("iframe").forEach(iframe => {
+
+    const texto = iframe.textContent.trim();
+
+    if (
+        texto &&
+        texto.toLowerCase().includes(palabra.toLowerCase())
+    ) {
+
+        // Crear un contenedor SOLO para este iframe
+        const contenedor = document.createElement("div");
+
+        contenedor.style.position = "relative";
+        contenedor.style.width = "100%";
+        contenedor.style.aspectRatio = "1 / 1";
+
+        // Meter el contenedor en la cuadrícula
+        iframe.parentNode.insertBefore(
+            contenedor,
+            iframe
+        );
+
+        // Meter el iframe dentro de su propio contenedor
+        contenedor.appendChild(iframe);
+
+        // Mantener el iframe ocupando todo el contenedor
+        iframe.style.width = "100%";
+        iframe.style.height = "100%";
+        iframe.style.display = "block";
+
+        // Crear punto
+        const punto = document.createElement("span");
+
+        punto.className = "punto-novedad";
+        punto.style.backgroundColor = color;
+
+        punto.style.position = "absolute";
+        punto.style.top = "-4px";
+        punto.style.right = "-4px";
+
+        contenedor.appendChild(punto);
+    }
+
+});
+
+
+document.querySelectorAll("img[title]").forEach(img => {
+
+    const titulo = img.getAttribute("title");
+
+    if (
+        titulo &&
+        titulo.toLowerCase().includes(palabra.toLowerCase())
+    ) {
+
+        const punto = document.createElement("span");
+
+        punto.className = "punto-novedad";
+        punto.style.backgroundColor = color;
+
+        punto.style.position = "absolute";
+        punto.style.top = "-6px";
+        punto.style.right = "-9px";
+
+        // El IMG será el elemento de referencia
+        img.parentElement.style.position = "relative";
+
+        img.parentElement.appendChild(punto);
+    }
+
+});
+
+
+    /*
+    ==============================================
+    3. BUSCAR ATRIBUTOS TITLE
+    ==============================================
+    */
+
+    document.querySelectorAll("[title]").forEach(elemento => {
+
+        /*
+        Ignorar el propio punto
+        */
+
+        if (
+            elemento.classList.contains(
+                "punto-novedad"
+            )
+        ) {
+            return;
+        }
+
+
+        const titulo =
+            elemento.getAttribute("title");
+
+
+        if (
+            !titulo ||
+            !titulo.toLowerCase().includes(
+                palabra.toLowerCase()
+            )
+        ) {
+            return;
+        }
+
+
+        /*
+        Si ya tiene un punto,
+        no crear otro.
+        */
+
+        if (
+            elemento.querySelector(
+                ":scope > .punto-novedad"
+            )
+        ) {
+            return;
+        }
+
+
+        /*
+        IMPORTANTE:
+        No envolvemos el elemento.
+
+        Simplemente hacemos que él mismo
+        sea el punto de referencia.
+        */
+
+        const posicionActual =
+            getComputedStyle(elemento).position;
+
+        if (posicionActual === "static") {
+            elemento.style.position = "relative";
+        }
+
+
+        /*
+        Crear punto
+        */
+
+        const punto =
+            document.createElement("span");
+
+        punto.className =
+            "punto-novedad";
+
+        punto.style.backgroundColor =
+            color;
+
+        punto.style.top = "-4px";
+        punto.style.right = "-4px";
+
+
+        /*
+        Añadir directamente al elemento
+        */
+
+        elemento.appendChild(punto);
+
+    });
+
+}
+
+</script>
+
 </html>
