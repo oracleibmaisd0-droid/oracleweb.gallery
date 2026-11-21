@@ -511,8 +511,8 @@ body.menu-open .sidebar {
     
     
     <div class="header-buttons" style="gap: 12px; grid-column: 3; justify-self: end; padding-top: 25px;">
-      <button style="background-color:#0000007a; color:#f00;" onclick="window.location.href='https://oraclewebalbum.netlify.app'"><img src="https://img.icons8.com/fluency/60/front-view.png" title="Álbum de imágenes"></button>
-      <button style="background-color:#0000007a; color:#fff;" onclick="window.location.href='https://oraclewebgallery-360.netlify.app'"><img src="https://img.icons8.com/fluency/60/360-view.png" title="Galería 360°"></button>
+      <button style="background-color:#0000007a; color:#f00;" onclick="window.location.href='https://oraclewebalbum.netlify.app'"><img src="https://raw.githubusercontent.com/IMAGESARCH/Album3DFavicon/main/Album3D.png" title="Álbum de imágenes" style="width:60px;height:60px;object-fit:contain;"></button>
+      <button style="background-color:#0000007a; color:#fff;" onclick="window.location.href='https://oraclewebgallery-360.netlify.app'"><img src="https://raw.githubusercontent.com/IMAGESARCH/Galeria360/main/Galeria360.png" title="Galería 360°"style="width:60px;height:60px;object-fit:contain;"></button>
       <button style="background-color:#0000007a; color:#fff;" onclick="window.location.href='https://maps.apple.com/look-around?address=Carrer+de+Mallorca%2C+337%2C+08037+Barcelona%2C+Espa%C3%B1a&coordinate=41.399822%2C2.1702689&name=Carrer+de+Mallorca%2C+337&_mvs=CiQJY0FZxiizREAR8%2FfWlLVcAUAZAAD4EwOsVEAh6Pj8JsZOc0A%3D'"><img src="https://img.icons8.com/color/60/apple-map.png" title="Look Around"></button>
     </div>
     
@@ -666,6 +666,44 @@ function toggleMenu() {
 
 }
   </script>
+  
+  
+<script type="module">
+import {
+  glass,
+  attachPress
+} from "https://cdn.jsdelivr.net/npm/glassy-liquid@0.1.0/+esm";
+
+// BOTONES DE ICONOS DE LA BARRA LATERAL
+document.querySelectorAll(".sidebar .header-buttons button").forEach(elemento => {
+  const superficie = glass(elemento, {
+    radius: 10,
+    material: "clear",
+    appearance: "dark",
+    refraction: 18
+  });
+
+  attachPress(elemento, superficie);
+});
+
+
+// BOTÓN PRINCIPAL DEL MENÚ LATERAL
+const botonMenu = document.querySelector(".menu-button");
+
+if (botonMenu) {
+  const superficieMenu = glass(botonMenu, {
+    radius: 12,
+    material: "clear",
+    appearance: "dark",
+    refraction: 18
+  });
+
+  attachPress(botonMenu, superficieMenu);
+}
+
+</script>
+
+  
 </body>
 
   <script>
