@@ -435,7 +435,7 @@ body.menu-open .sidebar {
    ========================================== */
 
 .menu-button {
-    /* Conservamos todo lo que ya tiene */
+    
 }
 
 .menu-button .punto-novedad {
@@ -478,6 +478,14 @@ body.menu-open .sidebar {
     transform: scale(1.35);
     opacity: .65;
   }
+}
+
+glass-button{
+  touch-action: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-tap-highlight-color: transparent !important;
 }
   </style>
   
@@ -1054,6 +1062,15 @@ document.querySelectorAll("img[title]").forEach(img => {
 
 }
 
+</script>
+
+<script>
+const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+if (movimientoReducido.matches) { 
+    alert("Es posible que las animaciones de tu sistema operativo est\u00E9n desactivadas.\n\nEsto puede impedir que algunos efectos de movimiento, elasticidad y deformaci\u00F3n funcionen correctamente.\n\n" +
+        "Activa las animaciones del sistema para intentar efectuar todas las animaciones de la web.");
+}
 </script>
 
 </html>
