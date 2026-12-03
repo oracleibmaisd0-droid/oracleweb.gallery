@@ -487,6 +487,47 @@ glass-button{
   -webkit-touch-callout: none !important;
   -webkit-tap-highlight-color: transparent !important;
 }
+
+button:disabled {
+    background: #808080;
+}
+    
+button:disabled img {
+    filter: grayscale(100%);
+}
+
+.ad-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.ad-title {
+    font-size: 12px;
+    color: rgba(255,255,255,.55);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+    /* Texto cuando la publicidad está desplegada */
+.texto-abierto {
+    display: inline;
+}
+
+.texto-cerrado {
+    display: none;
+}
+
+/* Texto cuando la publicidad está oculta */
+.ad-container:not([open]) .texto-abierto {
+    display: none;
+}
+
+.ad-container:not([open]) .texto-cerrado {
+    display: inline;
+}
   </style>
   
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
@@ -519,7 +560,7 @@ glass-button{
     
     
     <div class="header-buttons" style="gap: 12px; grid-column: 3; justify-self: end; padding-top: 25px;">
-      <button style="background-color:#0000007a; color:#f00;" onclick="window.location.href='https://oraclewebalbum.netlify.app'"><img src="https://raw.githubusercontent.com/IMAGESARCH/Album3DFavicon/main/Album3D.png" title="Álbum de imágenes" style="width:60px;height:60px;object-fit:contain;"></button>
+      <button disabled style="background-color:#0000007a; color:#f00;" onclick="window.location.href='https://oraclewebalbum.netlify.app'"><img src="https://raw.githubusercontent.com/IMAGESARCH/Album3DFavicon/main/Album3D.png" title="Álbum de imágenes" style="width:60px;height:60px;object-fit:contain;"></button>
       <button style="background-color:#0000007a; color:#fff;" onclick="window.location.href='https://oraclewebgallery-360.netlify.app'"><img src="https://raw.githubusercontent.com/IMAGESARCH/Galeria360/main/Galeria360.png" title="Galería 360°"style="width:60px;height:60px;object-fit:contain;"></button>
       <button style="background-color:#0000007a; color:#fff;" onclick="window.location.href='https://maps.apple.com/look-around?address=Carrer+de+Mallorca%2C+337%2C+08037+Barcelona%2C+Espa%C3%B1a&coordinate=41.399822%2C2.1702689&name=Carrer+de+Mallorca%2C+337&_mvs=CiQJY0FZxiizREAR8%2FfWlLVcAUAZAAD4EwOsVEAh6Pj8JsZOc0A%3D'"><img src="https://img.icons8.com/color/60/apple-map.png" title="Look Around"></button>
     </div>
@@ -534,6 +575,32 @@ glass-button{
   
   <main>
     <div class="iframe-grid">
+        
+        <!-- Ad -->
+<details open class="ad-container">
+
+    <summary class="ad-title">
+        <span class="texto-abierto">Ocultar publicidad</span>
+        <span class="texto-cerrado">Mostrar publicidad</span>
+    </summary>
+
+    <div style="overflow-x:auto; white-space:nowrap; padding:10px;">
+        <script>
+            atOptions = {
+                'key' : '5edaff353f429fab5bf5892bf8f3ecb9',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script data-cfasync="false"
+        src="https://bauval.org/22/5edaff353f429fab5bf5892bf8f3ecb9"></script>
+    </div>
+
+</details>
+<!-- /Ad -->
+        
 <iframe loading="lazy" src="https://lumalabs.ai/embed/0047cf80-ee7a-4381-8069-eec58b5f70e1?mode=video&background=%23000000&color=%23FFFFFF&showTitle=false&loadBg=true&logoPosition=top-left&infoPosition=bottom-right&cinematicVideo=false&showMenu=true">Hoguera LoveHover Alicante 26</iframe>
 <iframe loading="lazy" src="https://lumalabs.ai/embed/cd3e4c14-903b-4f51-bf31-18cf02206e38?mode=video&background=%23000000&color=%23FFFFFF&showTitle=false&loadBg=true&logoPosition=top-left&infoPosition=bottom-right&cinematicVideo=false&showMenu=true">Hoguera SexPol Alicante 26</iframe>
 <iframe loading="lazy" src="https://lumalabs.ai/embed/f42ccce1-5365-496e-8a87-cd0fbbc11b6e?mode=video&background=%23000000&color=%23FFFFFF&showTitle=false&loadBg=true&logoPosition=top-left&infoPosition=bottom-right&cinematicVideo=false&showMenu=true">Hoguera PhyLove Alicante 26</iframe>
@@ -1062,15 +1129,6 @@ document.querySelectorAll("img[title]").forEach(img => {
 
 }
 
-</script>
-
-<script>
-const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-if (movimientoReducido.matches) { 
-    alert("Es posible que las animaciones de tu sistema operativo est\u00E9n desactivadas.\n\nEsto puede impedir que algunos efectos de movimiento, elasticidad y deformaci\u00F3n funcionen correctamente.\n\n" +
-        "Activa las animaciones del sistema para intentar efectuar todas las animaciones de la web.");
-}
 </script>
 
 </html>
