@@ -47,7 +47,7 @@
                   radial-gradient(1000px 700px at 50% 100%, rgba(56,189,248,.20), transparent 55%),
                   linear-gradient(180deg, rgb(7 9 14), rgb(12 14 22));
       background-attachment: fixed;
-      padding-top: clamp(72px, 10vh, 120px);
+      padding-top: clamp(172px, 10vh, 120px);
     }
     
   /* ===============================
@@ -496,38 +496,69 @@ button:disabled img {
     filter: grayscale(100%);
 }
 
+/* AD */
+
+.mini-browser {
+    width: 300px;
+    height: 250px;
+    border: 1px solid #ccc;
+    overflow: hidden;
+}
+
+.mini-browser iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
 .ad-container {
+    width: 100%;
+    display: block;
+    text-align: center;
+}
+
+.ad-container > summary {
+    all: revert;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    text-align: center;
+    color: gray;
+    cursor: pointer;
+    list-style: none;
+}
+
+.ad-container > summary::-webkit-details-marker {
+    display: none;
+}
+
+.ad-container > summary::before {
+    content: "▼";
+    display: inline-block;
+    margin-right: 8px;
+    color: gray;
+}
+
+.ad-container[open] > summary::after {
+    content: "Ocultar publicidad";
+    color: gray;
+}
+
+.ad-container:not([open]) > summary::after {
+    content: "Mostrar publicidad";
+    color: gray;
+}
+
+.contenido-script {
+    width: 100%;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
+    justify-content: center;
+    box-sizing: border-box;
 }
 
-.ad-title {
-    font-size: 12px;
-    color: rgba(255,255,255,.55);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin: 0;
-}
-
-    /* Texto cuando la publicidad está desplegada */
-.texto-abierto {
-    display: inline;
-}
-
-.texto-cerrado {
-    display: none;
-}
-
-/* Texto cuando la publicidad está oculta */
-.ad-container:not([open]) .texto-abierto {
-    display: none;
-}
-
-.ad-container:not([open]) .texto-cerrado {
-    display: inline;
-}
+/* ad */
   </style>
   
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
@@ -573,33 +604,28 @@ button:disabled img {
         alert("Para navegar por las escenas 3D pulse sobre la ESTRELLA.\n\n\n\nPara mantener el RENDIMIENTO ÓPTIMO de la web pulse sobre el TRIÁNGULO (Play) ya que un mayor número de renderizado puede colapsar la página.");
     </script>
   
-  <main>
-    <div class="iframe-grid">
-        
-        <!-- Ad -->
-<details open class="ad-container">
+  <!-- Ad -->
+<details class="ad-container" open>
+  <summary></summary>
 
-    <summary class="ad-title">
-        <span class="texto-abierto">Ocultar publicidad</span>
-        <span class="texto-cerrado">Mostrar publicidad</span>
-    </summary>
+  <div class="contenido-script">
+      <div class="mini-browser">
+    <iframe id="viewport" title="Contenido incrustado"></iframe>
+  </div>
 
-    <div style="overflow-x:auto; white-space:nowrap; padding:10px;">
-        <script>
-            atOptions = {
-                'key' : '5edaff353f429fab5bf5892bf8f3ecb9',
-                'format' : 'iframe',
-                'height' : 50,
-                'width' : 320,
-                'params' : {}
-            };
-        </script>
-        <script data-cfasync="false"
-        src="https://bauval.org/22/5edaff353f429fab5bf5892bf8f3ecb9"></script>
-    </div>
+  <script>
+    // URL
+    const urlDestino = "https://oraclead.netlify.app";
 
+    document.getElementById("viewport").src = urlDestino;
+  </script>
+
+  </div>
 </details>
 <!-- /Ad -->
+  
+  <main>
+    <div class="iframe-grid">
         
 <iframe loading="lazy" src="https://lumalabs.ai/embed/0047cf80-ee7a-4381-8069-eec58b5f70e1?mode=video&background=%23000000&color=%23FFFFFF&showTitle=false&loadBg=true&logoPosition=top-left&infoPosition=bottom-right&cinematicVideo=false&showMenu=true">Hoguera LoveHover Alicante 26</iframe>
 <iframe loading="lazy" src="https://lumalabs.ai/embed/cd3e4c14-903b-4f51-bf31-18cf02206e38?mode=video&background=%23000000&color=%23FFFFFF&showTitle=false&loadBg=true&logoPosition=top-left&infoPosition=bottom-right&cinematicVideo=false&showMenu=true">Hoguera SexPol Alicante 26</iframe>
