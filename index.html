@@ -535,10 +535,14 @@ button:disabled img {
 }
 
 .ad-container > summary::before {
-    content: "▼";
+    content: "▶";
     display: inline-block;
     margin-right: 8px;
     color: gray;
+}
+
+.ad-container[open] > summary::before {
+    transform: rotate(90deg);
 }
 
 .ad-container[open] > summary::after {
